@@ -12,8 +12,8 @@ class Prefs(ctx: Context) {
     var gymAddress by mutableStateOf(sp.getString("gymAddress", "") ?: ""); private set
     var gymContact by mutableStateOf(sp.getString("gymContact", "") ?: ""); private set
 
-    fun setDark(v: Boolean) { dark = v; sp.edit().putBoolean("dark", v).apply() }
-    fun setGymName(v: String) { gymName = v; sp.edit().putString("gymName", v).apply() }
-    fun setGymAddress(v: String) { gymAddress = v; sp.edit().putString("gymAddress", v).apply() }
-    fun setGymContact(v: String) { gymContact = v; sp.edit().putString("gymContact", v).apply() }
+    fun updateDark(v: Boolean) { dark = v; sp.edit().putBoolean("dark", v).apply() }
+    fun updateGymName(v: String) { gymName = v; sp.edit().putString("gymName", v).apply() }
+    fun updateGymAddress(v: String) { gymAddress = v; sp.edit().putString("gymAddress", v).apply() }
+    fun updateGymContact(v: String) { gymContact = v; sp.edit().putString("gymContact", v).apply() }
 }
