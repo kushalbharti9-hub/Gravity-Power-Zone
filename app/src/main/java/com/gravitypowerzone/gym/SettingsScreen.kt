@@ -26,11 +26,11 @@ fun SettingsScreen(vm: GymViewModel) {
         Modifier.padding(16.dp).verticalScroll(rememberScrollState()),
         verticalArrangement = Arrangement.spacedBy(10.dp)
     ) {
-        OutlinedTextField(vm.prefs.gymName, vm.prefs::setGymName, singleLine = true,
+        OutlinedTextField(vm.prefs.gymName, vm.prefs::updateGymName, singleLine = true,
             label = { Text(stringResource(R.string.gym_name)) }, modifier = Modifier.fillMaxWidth())
-        OutlinedTextField(vm.prefs.gymAddress, vm.prefs::setGymAddress,
+        OutlinedTextField(vm.prefs.gymAddress, vm.prefs::updateGymAddress,
             label = { Text(stringResource(R.string.gym_address)) }, modifier = Modifier.fillMaxWidth())
-        OutlinedTextField(vm.prefs.gymContact, vm.prefs::setGymContact, singleLine = true,
+        OutlinedTextField(vm.prefs.gymContact, vm.prefs::updateGymContact, singleLine = true,
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Phone),
             label = { Text(stringResource(R.string.gym_contact)) }, modifier = Modifier.fillMaxWidth())
 
@@ -46,7 +46,7 @@ fun SettingsScreen(vm: GymViewModel) {
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.SpaceBetween) {
             Text(stringResource(R.string.dark_theme))
-            Switch(vm.prefs.dark, vm.prefs::setDark)
+            Switch(vm.prefs.dark, vm.prefs::updateDark)
         }
         Text(stringResource(R.string.currency), style = MaterialTheme.typography.bodySmall)
 
